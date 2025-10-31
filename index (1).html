@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tool Website - All-in-One Utilities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        .tool-section {
+            display: none;
+        }
+        .tool-section.active {
+            display: block;
+        }
+        .tool-btn {
+            transition: all 0.3s ease;
+        }
+        .tool-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <h1 class="text-3xl font-bold text-indigo-600 text-center">🛠️ Multi-Tool Website</h1>
+            <p class="text-center text-gray-600 mt-1">Your All-in-One Utility Platform</p>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Tool Selection Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+            <button onclick="showTool('calculator')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">🧮</div>
+                <div class="font-semibold text-gray-800">Calculator</div>
+            </button>
+            <button onclick="showTool('converter')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">📏</div>
+                <div class="font-semibold text-gray-800">Unit Converter</div>
+            </button>
+            <button onclick="showTool('password')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">🔐</div>
+                <div class="font-semibold text-gray-800">Password Gen</div>
+            </button>
+            <button onclick="showTool('qrcode')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">📱</div>
+                <div class="font-semibold text-gray-800">QR Code</div>
+            </button>
+            <button onclick="showTool('color')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">🎨</div>
+                <div class="font-semibold text-gray-800">Color Picker</div>
+            </button>
+            <button onclick="showTool('text')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">📝</div>
+                <div class="font-semibold text-gray-800">Text Counter</div>
+            </button>
+            <button onclick="showTool('base64')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">🔤</div>
+                <div class="font-semibold text-gray-800">Base64</div>
+            </button>
+            <button onclick="showTool('json')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">📋</div>
+                <div class="font-semibold text-gray-800">JSON Format</div>
+            </button>
+            <button onclick="showTool('random')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">🎲</div>
+                <div class="font-semibold text-gray-800">Random Num</div>
+            </button>
+            <button onclick="showTool('age')" class="tool-btn bg-white p-4 rounded-lg shadow-md hover:shadow-xl">
+                <div class="text-4xl mb-2">📅</div>
+                <div class="font-semibold text-gray-800">Age Calc</div>
+            </button>
+        </div>
+
+        <!-- Calculator Tool -->
+        <div id="calculator" class="tool-section active bg-white rounded-lg shadow-xl p-6 max-w-md mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🧮 Calculator</h2>
+            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                <input type="text" id="calcDisplay" class="w-full bg-transparent text-right text-2xl font-mono outline-none" readonly value="0">
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="calcClear()" class="bg-red-500 text-white p-4 rounded-lg font-semibold hover:bg-red-600">C</button>
+                <button onclick="calcAppend('/')" class="bg-gray-300 p-4 rounded-lg font-semibold hover:bg-gray-400">/</button>
+                <button onclick="calcAppend('*')" class="bg-gray-300 p-4 rounded-lg font-semibold hover:bg-gray-400">×</button>
+                <button onclick="calcDelete()" class="bg-gray-300 p-4 rounded-lg font-semibold hover:bg-gray-400">←</button>
+                
+                <button onclick="calcAppend('7')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">7</button>
+                <button onclick="calcAppend('8')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">8</button>
+                <button onclick="calcAppend('9')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">9</button>
+                <button onclick="calcAppend('-')" class="bg-gray-300 p-4 rounded-lg font-semibold hover:bg-gray-400">-</button>
+                
+                <button onclick="calcAppend('4')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">4</button>
+                <button onclick="calcAppend('5')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">5</button>
+                <button onclick="calcAppend('6')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">6</button>
+                <button onclick="calcAppend('+')" class="bg-gray-300 p-4 rounded-lg font-semibold hover:bg-gray-400">+</button>
+                
+                <button onclick="calcAppend('1')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">1</button>
+                <button onclick="calcAppend('2')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">2</button>
+                <button onclick="calcAppend('3')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">3</button>
+                <button onclick="calcEqual()" class="bg-indigo-500 text-white p-4 rounded-lg font-semibold hover:bg-indigo-600 row-span-2">=</button>
+                
+                <button onclick="calcAppend('0')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300 col-span-2">0</button>
+                <button onclick="calcAppend('.')" class="bg-gray-200 p-4 rounded-lg font-semibold hover:bg-gray-300">.</button>
+            </div>
+        </div>
+
+        <!-- Unit Converter Tool -->
+        <div id="converter" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📏 Unit Converter</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Conversion Type</label>
+                <select id="conversionType" onchange="updateConversion()" class="w-full p-3 border border-gray-300 rounded-lg">
+                    <option value="length">Length</option>
+                    <option value="weight">Weight</option>
+                    <option value="temperature">Temperature</option>
+                </select>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">From</label>
+                    <input type="number" id="fromValue" oninput="convert()" class="w-full p-3 border border-gray-300 rounded-lg mb-2" placeholder="Enter value">
+                    <select id="fromUnit" onchange="convert()" class="w-full p-3 border border-gray-300 rounded-lg">
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">To</label>
+                    <input type="number" id="toValue" readonly class="w-full p-3 border border-gray-300 rounded-lg mb-2 bg-gray-100" placeholder="Result">
+                    <select id="toUnit" onchange="convert()" class="w-full p-3 border border-gray-300 rounded-lg">
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Password Generator Tool -->
+        <div id="password" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🔐 Password Generator</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Password Length: <span id="lengthValue">16</span></label>
+                <input type="range" id="passLength" min="6" max="32" value="16" oninput="document.getElementById('lengthValue').textContent = this.value" class="w-full">
+            </div>
+            <div class="space-y-2 mb-4">
+                <label class="flex items-center">
+                    <input type="checkbox" id="includeUpper" checked class="mr-2 w-4 h-4">
+                    <span>Include Uppercase (A-Z)</span>
+                </label>
+                <label class="flex items-center">
+                    <input type="checkbox" id="includeLower" checked class="mr-2 w-4 h-4">
+                    <span>Include Lowercase (a-z)</span>
+                </label>
+                <label class="flex items-center">
+                    <input type="checkbox" id="includeNumbers" checked class="mr-2 w-4 h-4">
+                    <span>Include Numbers (0-9)</span>
+                </label>
+                <label class="flex items-center">
+                    <input type="checkbox" id="includeSymbols" checked class="mr-2 w-4 h-4">
+                    <span>Include Symbols (!@#$%^&*)</span>
+                </label>
+            </div>
+            <button onclick="generatePassword()" class="w-full bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600 mb-4">Generate Password</button>
+            <div class="bg-gray-100 p-4 rounded-lg">
+                <input type="text" id="generatedPassword" readonly class="w-full bg-transparent text-lg font-mono outline-none" placeholder="Your password will appear here">
+            </div>
+            <button onclick="copyPassword()" class="w-full bg-green-500 text-white py-2 rounded-lg font-semibold hover:bg-green-600 mt-2">Copy to Clipboard</button>
+        </div>
+
+        <!-- QR Code Generator Tool -->
+        <div id="qrcode" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📱 QR Code Generator</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Enter Text or URL</label>
+                <input type="text" id="qrInput" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="https://example.com">
+            </div>
+            <button onclick="generateQR()" class="w-full bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600 mb-4">Generate QR Code</button>
+            <div id="qrDisplay" class="flex justify-center items-center min-h-[200px] bg-gray-50 rounded-lg"></div>
+        </div>
+
+        <!-- Color Picker Tool -->
+        <div id="color" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🎨 Color Picker & Converter</h2>
+            <div class="mb-6 text-center">
+                <input type="color" id="colorPicker" value="#6366f1" onchange="updateColor()" class="w-32 h-32 mx-auto cursor-pointer border-4 border-gray-300 rounded-lg">
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1">HEX</label>
+                    <input type="text" id="hexValue" readonly class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 font-mono">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1">RGB</label>
+                    <input type="text" id="rgbValue" readonly class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 font-mono">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1">HSL</label>
+                    <input type="text" id="hslValue" readonly class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100 font-mono">
+                </div>
+            </div>
+        </div>
+
+        <!-- Text Counter Tool -->
+        <div id="text" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📝 Text Counter & Analyzer</h2>
+            <textarea id="textInput" oninput="analyzeText()" class="w-full h-40 p-3 border border-gray-300 rounded-lg resize-none" placeholder="Type or paste your text here..."></textarea>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                <div class="bg-blue-100 p-4 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-blue-600" id="charCount">0</div>
+                    <div class="text-gray-600">Characters</div>
+                </div>
+                <div class="bg-green-100 p-4 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-green-600" id="wordCount">0</div>
+                    <div class="text-gray-600">Words</div>
+                </div>
+                <div class="bg-purple-100 p-4 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-purple-600" id="lineCount">0</div>
+                    <div class="text-gray-600">Lines</div>
+                </div>
+                <div class="bg-orange-100 p-4 rounded-lg text-center">
+                    <div class="text-3xl font-bold text-orange-600" id="sentenceCount">0</div>
+                    <div class="text-gray-600">Sentences</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Base64 Encoder/Decoder Tool -->
+        <div id="base64" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🔤 Base64 Encoder/Decoder</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Input Text</label>
+                <textarea id="base64Input" class="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none" placeholder="Enter text to encode/decode"></textarea>
+            </div>
+            <div class="flex gap-2 mb-4">
+                <button onclick="encodeBase64()" class="flex-1 bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600">Encode</button>
+                <button onclick="decodeBase64()" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600">Decode</button>
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Result</label>
+                <textarea id="base64Output" readonly class="w-full h-32 p-3 border border-gray-300 rounded-lg resize-none bg-gray-100"></textarea>
+            </div>
+        </div>
+
+        <!-- JSON Formatter Tool -->
+        <div id="json" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📋 JSON Formatter & Validator</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Input JSON</label>
+                <textarea id="jsonInput" class="w-full h-40 p-3 border border-gray-300 rounded-lg resize-none font-mono text-sm" placeholder='{"name": "value"}'></textarea>
+            </div>
+            <div class="flex gap-2 mb-4">
+                <button onclick="formatJSON()" class="flex-1 bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600">Format</button>
+                <button onclick="minifyJSON()" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600">Minify</button>
+            </div>
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Output</label>
+                <textarea id="jsonOutput" readonly class="w-full h-40 p-3 border border-gray-300 rounded-lg resize-none bg-gray-100 font-mono text-sm"></textarea>
+            </div>
+        </div>
+
+        <!-- Random Number Generator Tool -->
+        <div id="random" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">🎲 Random Number Generator</h2>
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Minimum Value</label>
+                    <input type="number" id="minValue" value="1" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Maximum Value</label>
+                    <input type="number" id="maxValue" value="100" class="w-full p-3 border border-gray-300 rounded-lg">
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">How many numbers?</label>
+                <input type="number" id="numCount" value="1" min="1" max="100" class="w-full p-3 border border-gray-300 rounded-lg">
+            </div>
+            <button onclick="generateRandomNumbers()" class="w-full bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600 mb-4">Generate</button>
+            <div class="bg-gray-100 p-6 rounded-lg text-center">
+                <div id="randomResult" class="text-4xl font-bold text-indigo-600">Click Generate</div>
+            </div>
+        </div>
+
+        <!-- Age Calculator Tool -->
+        <div id="age" class="tool-section bg-white rounded-lg shadow-xl p-6 max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📅 Age Calculator</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 font-semibold mb-2">Date of Birth</label>
+                <input type="date" id="dobInput" class="w-full p-3 border border-gray-300 rounded-lg">
+            </div>
+            <button onclick="calculateAge()" class="w-full bg-indigo-500 text-white py-3 rounded-lg font-semibold hover:bg-indigo-600 mb-4">Calculate Age</button>
+            <div id="ageResult" class="bg-gradient-to-r from-indigo-100 to-purple-100 p-6 rounded-lg"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white shadow-lg mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-gray-600">
+            <p>© 2024 Multi-Tool Website | All Tools in One Place</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tool Navigation
+        function showTool(toolId) {
+            document.querySelectorAll('.tool-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(toolId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Calculator Functions
+        let calcValue = '0';
+        function calcAppend(val) {
+            if (calcValue === '0') calcValue = '';
+            calcValue += val;
+            document.getElementById('calcDisplay').value = calcValue;
+        }
+        function calcClear() {
+            calcValue = '0';
+            document.getElementById('calcDisplay').value = calcValue;
+        }
+        function calcDelete() {
+            calcValue = calcValue.slice(0, -1) || '0';
+            document.getElementById('calcDisplay').value = calcValue;
+        }
+        function calcEqual() {
+            try {
+                calcValue = eval(calcValue).toString();
+                document.getElementById('calcDisplay').value = calcValue;
+            } catch(e) {
+                document.getElementById('calcDisplay').value = 'Error';
+                calcValue = '0';
+            }
+        }
+
+        // Unit Converter Functions
+        const conversions = {
+            length: {
+                units: ['Meter', 'Kilometer', 'Centimeter', 'Millimeter', 'Mile', 'Yard', 'Foot', 'Inch'],
+                toBase: [1, 1000, 0.01, 0.001, 1609.34, 0.9144, 0.3048, 0.0254]
+            },
+            weight: {
+                units: ['Kilogram', 'Gram', 'Milligram', 'Pound', 'Ounce', 'Ton'],
+                toBase: [1, 0.001, 0.000001, 0.453592, 0.0283495, 1000]
+            },
+            temperature: {
+                units: ['Celsius', 'Fahrenheit', 'Kelvin'],
+                convert: (value, from, to) => {
+                    let celsius;
+                    if (from === 0) celsius = value;
+                    else if (from === 1) celsius = (value - 32) * 5/9;
+                    else celsius = value - 273.15;
+                    
+                    if (to === 0) return celsius;
+                    else if (to === 1) return celsius * 9/5 + 32;
+                    else return celsius + 273.15;
+                }
+            }
+        };
+
+        function updateConversion() {
+            const type = document.getElementById('conversionType').value;
+            const fromSelect = document.getElementById('fromUnit');
+            const toSelect = document.getElementById('toUnit');
+            
+            fromSelect.innerHTML = '';
+            toSelect.innerHTML = '';
+            
+            conversions[type].units.forEach((unit, index) => {
+                fromSelect.innerHTML += `<option value="${index}">${unit}</option>`;
+                toSelect.innerHTML += `<option value="${index}">${unit}</option>`;
+            });
+            toSelect.selectedIndex = 1;
+        }
+
+        function convert() {
+            const type = document.getElementById('conversionType').value;
+            const fromValue = parseFloat(document.getElementById('fromValue').value) || 0;
+            const fromUnit = parseInt(document.getElementById('fromUnit').value);
+            const toUnit = parseInt(document.getElementById('toUnit').value);
+            
+            let result;
+            if (type === 'temperature') {
+                result = conversions[type].convert(fromValue, fromUnit, toUnit);
+            } else {
+                const baseValue = fromValue * conversions[type].toBase[fromUnit];
+                result = baseValue / conversions[type].toBase[toUnit];
+            }
+            
+            document.getElementById('toValue').value = result.toFixed(4);
+        }
+
+        // Password Generator
+        function generatePassword() {
+            const length = parseInt(document.getElementById('passLength').value);
+            const upper = document.getElementById('includeUpper').checked;
+            const lower = document.getElementById('includeLower').checked;
+            const numbers = document.getElementById('includeNumbers').checked;
+            const symbols = document.getElementById('includeSymbols').checked;
+            
+            let chars = '';
+            if (upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+            if (numbers) chars += '0123456789';
+            if (symbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            if (chars === '') {
+                alert('Please select at least one character type');
+                return;
+            }
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            document.getElementById('generatedPassword').value = password;
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('generatedPassword').value;
+            if (password) {
+                navigator.clipboard.writeText(password);
+                alert('Password copied to clipboard!');
+            }
+        }
+
+        // QR Code Generator
+        function generateQR() {
+            const input = document.getElementById('qrInput').value;
+            if (!input) {
+                alert('Please enter text or URL');
+                return;
+            }
+            
+            const qrDisplay = document.getElementById('qrDisplay');
+            qrDisplay.innerHTML = '';
+            new QRCode(qrDisplay, {
+                text: input,
+                width: 200,
+                height: 200
+            });
+        }
+
+        // Color Picker
+        function updateColor() {
+            const color = document.getElementById('colorPicker').value;
+            document.getElementById('hexValue').value = color.toUpperCase();
+            
+            const r = parseInt(color.substr(1,2), 16);
+            const g = parseInt(color.substr(3,2), 16);
+            const b = parseInt(color.substr(5,2), 16);
+            document.getElementById('rgbValue').value = `rgb(${r}, ${g}, ${b})`;
+            
+            const hsl = rgbToHsl(r, g, b);
+            document.getElementById('hslValue').value = `hsl(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%)`;
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+                    case g: h = ((b - r) / d + 2) / 6; break;
+                    case b: h = ((r - g) / d + 4) / 6; break;
+                }
+            }
+
+            return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+        }
+
+        // Text Counter
+        function analyzeText() {
+            const text = document.getElementById('textInput').value;
+            
+            document.getElementById('charCount').textContent = text.length;
+            
+            const words = text.trim().split(/\s+/).filter(word => word.length > 0);
+            document.getElementById('wordCount').textContent = words.length;
+            
+            const lines = text.split('\n').length;
+            document.getElementById('lineCount').textContent = lines;
+            
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            document.getElementById('sentenceCount').textContent = sentences;
+        }
+
+        // Base64 Encoder/Decoder
+        function encodeBase64() {
+            const input = document.getElementById('base64Input').value;
+            try {
+                const encoded = btoa(input);
+                document.getElementById('base64Output').value = encoded;
+            } catch(e) {
+                alert('Error encoding: ' + e.message);
+            }
+        }
+
+        function decodeBase64() {
+            const input = document.getElementById('base64Input').value;
+            try {
+                const decoded = atob(input);
+                document.getElementById('base64Output').value = decoded;
+            } catch(e) {
+                alert('Error decoding: Invalid Base64 string');
+            }
+        }
+
+        // JSON Formatter
+        function formatJSON() {
+            const input = document.getElementById('jsonInput').value;
+            try {
+                const obj = JSON.parse(input);
+                const formatted = JSON.stringify(obj, null, 2);
+                document.getElementById('jsonOutput').value = formatted;
+            } catch(e) {
+                alert('Invalid JSON: ' + e.message);
+            }
+        }
+
+        function minifyJSON() {
+            const input = document.getElementById('jsonInput').value;
+            try {
+                const obj = JSON.parse(input);
+                const minified = JSON.stringify(obj);
+                document.getElementById('jsonOutput').value = minified;
+            } catch(e) {
+                alert('Invalid JSON: ' + e.message);
+            }
+        }
+
+        // Random Number Generator
+        function generateRandomNumbers() {
+            const min = parseInt(document.getElementById('minValue').value);
+            const max = parseInt(document.getElementById('maxValue').value);
+            const count = parseInt(document.getElementById('numCount').value);
+            
+            if (min >= max) {
+                alert('Minimum must be less than maximum');
+                return;
+            }
+            
+            const numbers = [];
+            for (let i = 0; i < count; i++) {
+                numbers.push(Math.floor(Math.random() * (max - min + 1)) + min);
+            }
+            
+            document.getElementById('randomResult').textContent = numbers.join(', ');
+        }
+
+        // Age Calculator
+        function calculateAge() {
+            const dob = new Date(document.getElementById('dobInput').value);
+            const today = new Date();
+            
+            if (!document.getElementById('dobInput').value) {
+                alert('Please select a date of birth');
+                return;
+            }
+            
+            if (dob > today) {
+                alert('Date of birth cannot be in the future');
+                return;
+            }
+            
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+            
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            const totalDays = Math.floor((today - dob) / (1000 * 60 * 60 * 24));
+            const totalMonths = years * 12 + months;
+            
+            document.getElementById('ageResult').innerHTML = `
+                <h3 class="text-2xl font-bold text-indigo-600 mb-4">Your Age:</h3>
+                <div class="grid grid-cols-3 gap-4 text-center mb-4">
+                    <div>
+                        <div class="text-4xl font-bold text-indigo-600">${years}</div>
+                        <div class="text-gray-600">Years</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600">${months}</div>
+                        <div class="text-gray-600">Months</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-pink-600">${days}</div>
+                        <div class="text-gray-600">Days</div>
+                    </div>
+                </div>
+                <div class="text-center text-gray-700">
+                    <p>Total: ${totalMonths} months or ${totalDays} days</p>
+                </div>
+            `;
+        }
+
+        // Initialize
+        updateConversion();
+        updateColor();
+    </script>
+</body>
+</html>
